@@ -194,3 +194,14 @@ Also list:
 - any existing non-database settings copied unchanged that still need a separate source/deployment-isolation review.
 
 Finish by stating that this was a configuration-only change: deployment, database provisioning/reset, full population, and live shard-transition safety remain separate work. Actual database access is DBeaver-only; no command-line DB execution is authorized.
+
+
+
+| Tablespace | UAT1 group 1 | UAT1 group 2 | UAT1 group 3 | UAT2 group 4  | UAT2 group 5  |
+|---|---|---|---|---|---|
+| `data_loader_tablespace1` | `data_loader` | — | — | — | — |
+| `discrepancy_tablespace1` | `discrepancy`, `id_history`, `tie_breaker` | — | — | — | — |
+| `vectors_tablespace1` | — | `vectors`, `amc_gfcid` | — | `vectors` | `vectors` |
+| `id_linkage_tablespace1` | — | — | `id_linkage`, `id_mapping` | — | — |
+
+
